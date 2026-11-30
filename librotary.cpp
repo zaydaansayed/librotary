@@ -25,17 +25,17 @@ void closescrn() {
 void flush() { cout << std::flush; }
 
 void print(int y, int x, string_view text) {
-  cout << "\x1b[" + to_string(y + 1) + ";" + to_string(x + 1) + "H" << text
+  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << text
        << "\x1b[K";
 }
 
 void p_thin_line(int y, int x) {
-  cout << "\x1b[" + to_string(y + 1) + ";" + to_string(x + 1) + "H" << "│";
+  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << "│";
 }
 
 int mx = 0, my = 0;
-int mouse_x() { return mx - 1; }
-int mouse_y() { return my - 1; }
+int mouse_x() { return mx; }
+int mouse_y() { return my; }
 
 int read_key() {
   char c = 0;
@@ -102,7 +102,7 @@ void raw_mode() {
 }
 
 void move_curs(int y, int x) {
-  cout << "\x1b[" + to_string(y + 1) + ";" + to_string(x + 1) + "H"
+  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H"
        << std::flush;
 }
 

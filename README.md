@@ -63,7 +63,7 @@ Hello world example:
 int main() {
   rotary::startscrn();
   rotary::raw_mode();
-  rotary::print(0, 0, "Hello World!");
+  rotary::print(1, 1, "Hello World!");
   rotary::flush();
   rotary::read_key();
   rotary::closescrn();
@@ -82,8 +82,8 @@ int main() {
 
   int last = 0;
   while (true) {
-    rotary::print(1, 1, "last key: " + std::to_string(last));
-    rotary::print(2, 1, "press q to quit");
+    rotary::print(2, 2, "last key: " + std::to_string(last));
+    rotary::print(3, 2, "press q to quit");
     rotary::flush();
 
     last = rotary::read_key();
@@ -97,8 +97,8 @@ int main() {
 
 ## API
 
-All functions live in the `rotary` namespace. Coordinates are zero-based; `y` is
-the row and `x` is the column, both starting at `0` in the top-left corner.
+All functions live in the `rotary` namespace. Coordinates are one-based; `y` is
+the row and `x` is the column, both starting at `1` in the top-left corner.
 
 ### Screen
 
@@ -126,6 +126,7 @@ of the following values:
 | `KEY_UP`, `KEY_DOWN`, `KEY_LEFT`, `KEY_RIGHT` | Arrow keys |
 | `MOUSE_UP`, `MOUSE_DOWN` | Mouse wheel scroll |
 | `MOUSE_CLICK` | Mouse button press or release |
+| `KEY_CTRL_RIGHT`, `KEY_CTRL_LEFT` | Control + only these 2 arrow keys |
 
 Mouse coordinates for the most recent event are available through
 `int mouse_x()` and `int mouse_y()`.
