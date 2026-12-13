@@ -29,6 +29,7 @@ int mouse_x();
 int mouse_y();
 void raw_mode();
 void move_curs(int y, int x);
+int cx_calc(std::string_view line, int cx);
 int rows();
 int cols();
 void invert();

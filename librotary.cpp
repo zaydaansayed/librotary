@@ -25,8 +25,24 @@ void closescrn() {
 void flush() { cout << std::flush; }
 
 void print(int y, int x, string_view text) {
-  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << text
-       << "\x1b[K";
+  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << text <<
+  "\x1b[K";
+  // std::size_t n = 0;
+  // while (n < text.size() && text[n] == '\t')
+  //   ++n;
+  //
+  // string rendered;
+  // int col = x;
+  // for (std::size_t i = 0; i < n; ++i) {
+  //   rendered += "│";
+  //   int next = (col / 8 + 1) * 8;
+  //   rendered.append(next - col - 1, ' ');
+  //   col = next;
+  // }
+  // rendered.append(text.data() + n, text.size() - n);
+  //
+  // cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << rendered
+  //      << "\x1b[K";
 }
 
 void p_thin_line(int y, int x) {
@@ -102,8 +118,18 @@ void raw_mode() {
 }
 
 void move_curs(int y, int x) {
-  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H"
-       << std::flush;
+  cout << "\x1b[" + to_string(y) + ";" + to_string(x) + "H" << std::flush;
+}
+
+int cx_calc(string_view line, int cx) {
+  int o = 1;
+  for (int i = 0; i < cx && i < line.size(); i++) {
+    if (line[i] == '\t')
+      o = (o / 8 + 1) * 8;
+    else
+      o++;
+  }
+  return o;
 }
 
 void hide_curs() { cout << "\x1b[?25l"; }
